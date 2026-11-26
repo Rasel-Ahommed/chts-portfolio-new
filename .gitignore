@@ -1,0 +1,9 @@
+# Template downloads used as source material — not part of the site
+/creative agency/
+/portfolio2/
+
+# OS / editor files
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/

@@ -1,0 +1,14 @@
+/* ==========================================================================
+   Site overrides — loaded after main.css and hero.css.
+   ========================================================================== */
+
+/* Services list ("Custom Development", "Web Design", ...): the theme sets
+   80px above 1024px, which breaks the longer names onto two lines in the
+   ~680–800px column. Scale with the viewport and cap at 74px so the longest
+   title stays on one line. 1024px and below keep the theme's 50px / 30px. */
+@media (min-width: 1025px) {
+	.elementor-612 .elementor-element.elementor-element-65488d2 .h2 {
+		font-size: min(74px, 5.2vw);
+		line-height: 1.1;
+	}
+}

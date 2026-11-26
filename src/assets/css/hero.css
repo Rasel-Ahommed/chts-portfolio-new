@@ -1,0 +1,163 @@
+/* ==========================================================================
+   Hero — "banner-style-one" (from Adixa)
+   Every rule is scoped to .banner-style-one so nothing leaks into other
+   sections. Rules marked "site:" are adjustments that fit the hero into this
+   page (header overlap, page background, dark/light switch, theme resets).
+   ========================================================================== */
+
+/* Urbanist (variable font, 100–900) */
+@font-face {
+	font-family: Urbanist;
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url(../fonts/urbanist/urbanist-latin-ext.woff2) format("woff2");
+	unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+	font-family: Urbanist;
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url(../fonts/urbanist/urbanist-latin.woff2) format("woff2");
+	unicode-range: U+0000-00FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Adixa calls this "spinner"; renamed because the theme already has its own
+   @keyframes spinner, which a second definition would override */
+@keyframes banner-style-one-spin {
+	to { transform: rotate(360deg); }
+}
+
+/* ---- base (Adixa) ---- */
+.banner-style-one {
+	z-index: 1;
+	height: 100vh;
+	padding-top: 60px;
+	position: relative;
+	overflow: hidden;
+}
+.banner-style-one div { height: 100vh; }
+.banner-style-one .row div { height: auto; }
+.banner-style-one .row { align-items: center; }
+.banner-style-one .content { margin-top: -20px; }
+
+.banner-style-one .shape {
+	z-index: -1;
+	height: 80%;
+	margin-top: 40px;
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+}
+.banner-style-one .shape img {
+	object-fit: contain;
+	object-position: center;
+	width: 100%;
+	height: 100%;
+	animation: 200s linear infinite banner-style-one-spin;
+}
+
+.banner-style-one h2 {
+	text-transform: uppercase;
+	align-items: center;
+	gap: 15px;
+	width: 100%;
+	margin: 0 0 20px;          /* Adixa: h2 margin 0 0 15px, then margin-bottom:20px */
+	font-family: Urbanist, sans-serif;
+	font-size: 160px;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: 0;
+	display: flex;
+	color: #fff;               /* Adixa dark version (.text-light) */
+}
+.banner-style-one h2 img {
+	height: 160px;
+	width: auto;
+	margin-right: 15px;
+}
+.banner-style-one h2 strong {
+	z-index: 1;
+	color: #04000b;
+	padding: 0 10px;
+	font-weight: 700;
+	position: relative;
+}
+.banner-style-one h2 strong:after {
+	content: "";
+	z-index: -1;
+	background: #e9ae00;       /* site: brand yellow (Adixa #cdfe7d) */
+	border-radius: 10px;
+	width: 100%;
+	height: 100%;
+	position: absolute;
+	top: 0;
+	left: 0;
+}
+.banner-style-one p {
+	color: #d8e3f0;            /* Adixa dark version (.bg-dark) */
+	margin: 0;
+	font-family: Urbanist, sans-serif;
+	font-size: 22px;
+	font-weight: 400;
+	line-height: 1.8;          /* Adixa body line-height */
+	text-transform: none;
+	letter-spacing: 0;
+}
+
+/* Adixa utility classes used by the hero markup */
+.banner-style-one .pl-50 { padding-left: 50px; }
+@media (min-width: 1200px) {
+	.banner-style-one .align-center { align-items: center; }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+	.banner-style-one .pl-md-15 { padding-left: 15px; }
+}
+@media (max-width: 767px) {
+	.banner-style-one .pl-xs-15 { padding-left: 15px; }
+}
+
+/* ---- site: line the hero text up with the other sections (1400px content
+   width; Bootstrap's container adds 12px padding on each side) ---- */
+.banner-style-one > .container { max-width: 1424px; }
+
+/* ---- site: follow the page's light mode (body.light) ---- */
+body.light .banner-style-one h2 { color: #161616; }
+body.light .banner-style-one p { color: #161616; }
+/* the sculpture is near-black; inverted it reads as a light version on white
+   and keeps the dark headline legible on top of it */
+body.light .banner-style-one .shape img { filter: invert(1); }
+
+/* ---- responsive (Adixa) ---- */
+@media only screen and (min-width: 1200px) and (max-width: 1399px) {
+	.banner-style-one h2 { font-size: 140px; }
+	.banner-style-one h2 img { height: 140px; }
+	.banner-style-one p { font-size: 20px; }
+}
+@media only screen and (min-width: 992px) and (max-width: 1199px) {
+	.banner-style-one h2 { font-size: 100px; font-weight: 600; }
+	.banner-style-one h2 img { height: 100px; }
+	.banner-style-one p { font-size: 17px; }
+	.banner-style-one { height: auto; padding-top: 220px; padding-bottom: 150px; }
+	/* site: Adixa keeps the inner blocks at 100vh here, which leaves ~380px of
+	   empty space above the headline on this page */
+	.banner-style-one div { height: auto; }
+}
+@media only screen and (min-width: 768px) and (max-width: 991px) {
+	/* site: Adixa paints #0e0e0e here; transparent keeps the page background.
+	   padding-top 140px (Adixa 120px) clears this page's fixed 92px header */
+	.banner-style-one { height: auto; padding-top: 140px; padding-bottom: 120px; }
+	.banner-style-one div { height: auto; }
+	.banner-style-one h2 { font-size: 80px; font-weight: 600; }
+	.banner-style-one h2 img { height: 80px; margin-right: 0; }
+}
+@media only screen and (max-width: 767px) {
+	/* site: padding-top 140px (Adixa 70px) clears this page's fixed 92px header;
+	   transparent background instead of Adixa's #0e0e0e */
+	.banner-style-one { height: auto; padding-top: 140px; padding-bottom: 70px; }
+	.banner-style-one div { height: auto; }
+	.banner-style-one h2 { font-size: 50px; font-weight: 600; }
+	.banner-style-one h2 img { height: 50px; margin-right: 0; }
+}
