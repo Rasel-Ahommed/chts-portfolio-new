@@ -12,3 +12,8 @@
 		line-height: 1.1;
 	}
 }
+
+/* Our Team image asset replacement. */
+.elementor .e-7928f23-dcdd4f2 {
+	background-image: url('../images/team-b3.webp');
+}
