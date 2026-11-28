@@ -17,3 +17,9 @@
 .elementor .e-7928f23-dcdd4f2 {
 	background-image: url('../images/team-b3.webp');
 }
+
+.fo-subscribe .mf-input-wrapper input:focus {
+	color: #fff !important;
+	caret-color: #fff;
+}
+
