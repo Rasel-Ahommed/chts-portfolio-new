@@ -1,0 +1,20 @@
+HTTrack3.51-0 launched on Sun, 29 Nov 2026 18:56:04 at https://mivon.bslthemes.com/portfolio/ +*.png +*.gif +*.jpg +*.jpeg +*.webp +*.avif +*.svg +*.css +*.js +*.woff2 +*.woff +*.ttf +*.otf +*.mp4 +*.webm -ad.doubleclick.net/* -mime:application/foobar
+(winhttrack -qwC2%Ps2u1%s%uN0%I0p3DaK0H0%kf2%f#f -F "Mozilla/5.0 (compatible; HTTrack/3.x; +https://www.httrack.com/)" -%F "<!-- Mirrored from {url} by HTTrack Website Copier/3.x [XR&CO], {date} -->" -%l "en, *" https://mivon.bslthemes.com/portfolio/ -O1 "C:\My Web Sites\work" +*.png +*.gif +*.jpg +*.jpeg +*.webp +*.avif +*.svg +*.css +*.js +*.woff2 +*.woff +*.ttf +*.otf +*.mp4 +*.webm -ad.doubleclick.net/* -mime:application/foobar )
+
+Information, Warnings and Errors reported for this mirror:
+note:	the hts-log.txt file, and hts-cache folder, may contain sensitive information,
+	such as username/password authentication for websites mirrored in this project
+	do not share these files/folders if you want these information to remain private
+
+18:57:27	Error: 	"Not Found" (404) at link https://mivon.bslthemes.com/wp-content/themes/imgs/map.png (from https://mivon.bslthemes.com/wp-content/litespeed/css/8cc185b4ad4b00366303c12f0e22d83e.css?ver=4b1ee)
+18:57:27	Error: 	"Not Found" (404) at link https://mivon.bslthemes.com/wp-content/themes/imgs/plus-solid.svg (from https://mivon.bslthemes.com/wp-content/litespeed/css/8cc185b4ad4b00366303c12f0e22d83e.css?ver=4b1ee)
+18:57:27	Error: 	"Not Found" (404) at link https://mivon.bslthemes.com/wp-content/themes/imgs/minus-solid.svg (from https://mivon.bslthemes.com/wp-content/litespeed/css/8cc185b4ad4b00366303c12f0e22d83e.css?ver=4b1ee)
+18:57:32	Error: 	"Bad Request" (400) at link https://www.googletagmanager.com/gtm.js?id= (from https://mivon.bslthemes.com/wp-content/litespeed/js/5dfd179c0aa8a9421cd373a82a4e4fc2.js?ver=edcd9)
+18:57:32	Error: 	"Not Found" (404) at link https://mivon.bslthemes.com/portfolio/cute-alert.js (from https://mivon.bslthemes.com/wp-content/litespeed/js/5ba988852ccc35ccb04d33b8812bce1a.js?ver=90aa8)
+18:57:32	Error: 	"Not Found" (404) at link https://mivon.bslthemes.com/portfolio/${src}/img/${type}.svg (from https://mivon.bslthemes.com/wp-content/litespeed/js/5ba988852ccc35ccb04d33b8812bce1a.js?ver=90aa8)
+18:57:32	Error: 	"Not Found" (404) at link https://mivon.bslthemes.com/signals/iwl.js (from https://connect.facebook.net/en_US/fbevents.js)
+18:57:32	Error: 	"Not Found" (404) at link https://mivon.bslthemes.com/signals/iwl.js?pixel_id= (from https://connect.facebook.net/en_US/fbevents.js)
+
+HTTrack Website Copier/3.51-0 mirror complete in 1 minutes 28 seconds : 127 links scanned, 118 files written (15716042 bytes overall) [10653026 bytes received at 121057 bytes/sec], 8179651 bytes transferred using HTTP compression in 108 files, ratio 33%, 18.1 requests per connection
+(8 errors, 0 warnings, 0 messages)
+(Some links above the start directory were not mirrored. Pass -B (--can-go-up-and-down) to mirror them.)
