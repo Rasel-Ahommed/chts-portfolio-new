@@ -1,0 +1,80 @@
+/* Select2 theme override: default select2 look, only the focus border/glow matched to
+   this project's .form-control:focus style. Load alongside select2.min.css.
+
+   :focus-within (not select2's own --focus/--open modifier classes) because select2 doesn't
+   reliably add those classes for the multi-select/tags variant when the native search input
+   receives focus via click. */
+
+.select2-container--default .select2-selection--single:focus-within,
+.select2-container--default .select2-selection--multiple:focus-within {
+    border-color: rgba(249, 249, 255, 0.54);
+    box-shadow: 0 0 0.25rem 0.05rem rgba(105, 108, 255, 0.1);
+}
+
+/* select2's own CSS never sets position:relative on .select2-selection--single, so its
+   absolutely-positioned .select2-selection__arrow escapes to whatever ancestor IS positioned
+   (e.g. our dropdownParent wrapper) instead of anchoring to the box itself, landing far off
+   to the side once the container is full width. */
+.select2-container {
+    display: block;
+    width: 100% !important;
+}
+
+/* select2's default single-selection box is a hardcoded 28px tall, while this project's
+   .form-control/.form-select fields are ~42px (padding: 0.4375rem 0.875rem, font-size:
+   0.9375rem, line-height: 1.53, per core.css). Without matching these, select2 fields render
+   visibly shorter and misaligned next to plain Bootstrap fields in the same row. */
+.select2-container--default .select2-selection--single {
+    position: relative;
+    height: calc(1.53em + 0.875rem + 2px);
+    padding: 0;
+    border: 1px solid #d9dee3;
+    border-radius: 0.375rem;
+    background-color: #fff;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    line-height: calc(1.53em + 0.875rem);
+    padding-left: 0.875rem;
+    padding-right: 1.75rem;
+    color: #697a8d;
+    font-size: 0.9375rem;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: auto;
+    top: 50%;
+    right: 0.75rem;
+    transform: translateY(-50%);
+}
+
+/* The in-dropdown search box (select2-search__field) is a plain <input> that select2 leaves
+   with the browser's default styling otherwise — square corners, thick default border. */
+.select2-container--default .select2-search--dropdown {
+    padding: 0.5rem;
+}
+
+.select2-container--default .select2-search--dropdown .select2-search__field {
+    border: 1px solid #d9dee3;
+    border-radius: 0.375rem;
+    padding: 0.4375rem 0.875rem;
+    font-size: 0.9375rem;
+    color: #697a8d;
+    outline: 0;
+}
+
+.select2-container--default .select2-search--dropdown .select2-search__field:focus {
+    border-color: rgba(249, 249, 255, 0.54);
+    box-shadow: 0 0 0.25rem 0.05rem rgba(105, 108, 255, 0.1);
+}
+
+.select2-dropdown {
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.25rem 1rem rgba(161, 172, 184, 0.45);
+    overflow: hidden;
+}
+
+.select2-container--default .select2-results__option--highlighted[aria-selected] {
+    background-color: #696cff;
+}

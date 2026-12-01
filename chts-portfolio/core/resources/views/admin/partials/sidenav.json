@@ -1,0 +1,447 @@
+{
+    "dashboard": {
+        "keyword": [
+            "Dashboard",
+            "Home",
+            "Panel",
+            "Admin",
+            "Overview"
+        ],
+        "title": "Dashboard",
+        "icon": "bx bx-home-circle",
+        "route_name": "admin.dashboard",
+        "menu_active": "admin.dashboard"
+    },
+    "frontend": {
+        "header": "Frontend Area",
+        "keyword": [
+            "Frontend",
+            "Pages",
+            "Manage pages",
+            "Policy Pages",
+            "Cookies Page"
+        ],
+        "title": "Frontend",
+        "icon": "bx bx-layout",
+        "menu_active": [
+            "admin.frontend.*",
+            "admin.setting.cookie"
+        ],
+        "submenu": [
+            {
+                "keyword": [
+                    "Manage Pages",
+                    "Pages",
+                    "New page",
+                    "Static page"
+                ],
+                "title": "Manage Pages",
+                "route_name": "admin.frontend.manage.pages",
+                "menu_active": "admin.frontend.manage.pages*"
+            },
+            {
+                "keyword": [
+                    "Manage Frontend",
+                    "Homepage",
+                    "Hero",
+                    "About",
+                    "Features",
+                    "Footer",
+                    "Sections"
+                ],
+                "title": "Manage Frontend",
+                "route_name": "admin.frontend.index",
+                "menu_active": [
+                    "admin.frontend.index",
+                    "admin.frontend.sections*"
+                ]
+            },
+            {
+                "keyword": [
+                    "Policy Pages",
+                    "Privacy Policy",
+                    "Terms of Service",
+                    "Terms and Conditions",
+                    "Legal"
+                ],
+                "title": "Policy Pages",
+                "route_name": "admin.frontend.policy.pages",
+                "menu_active": [
+                    "admin.frontend.policy.pages",
+                    "admin.frontend.policy.pages.element*"
+                ]
+            },
+            {
+                "keyword": [
+                    "Cookies Page",
+                    "GDPR Cookie",
+                    "Cookie policy",
+                    "Cookie consent",
+                    "Cookie banner"
+                ],
+                "title": "Cookies Page",
+                "route_name": "admin.setting.cookie",
+                "menu_active": "admin.setting.cookie"
+            }
+        ]
+    },
+    "seo_settings": {
+        "keyword": [
+            "SEO Settings",
+            "SEO",
+            "Robots.txt",
+            "Sitemap.txt",
+            "Search engine"
+        ],
+        "title": "SEO Settings",
+        "icon": "bx bx-search-alt",
+        "menu_active": [
+            "admin.seo",
+            "admin.setting.robot",
+            "admin.setting.sitemap"
+        ],
+        "submenu": [
+            {
+                "keyword": [
+                    "SEO",
+                    "Meta keywords",
+                    "Meta description",
+                    "Social title",
+                    "Meta robots"
+                ],
+                "title": "SEO",
+                "route_name": "admin.seo",
+                "menu_active": "admin.seo"
+            },
+            {
+                "keyword": [
+                    "Robots.txt",
+                    "Robots",
+                    "SEO crawler",
+                    "Sitemap",
+                    "Search engine"
+                ],
+                "title": "Robots.txt",
+                "route_name": "admin.setting.robot",
+                "menu_active": "admin.setting.robot"
+            },
+            {
+                "keyword": [
+                    "Sitemap.txt",
+                    "Sitemap",
+                    "SEO crawler",
+                    "Search engine"
+                ],
+                "title": "Sitemap.txt",
+                "route_name": "admin.setting.sitemap",
+                "menu_active": "admin.setting.sitemap"
+            }
+        ]
+    },
+    "blog": {
+        "keyword": [
+            "Blog",
+            "Blogs",
+            "Posts",
+            "Articles",
+            "News",
+            "Categories"
+        ],
+        "title": "Blog",
+        "icon": "bx bx-news",
+        "menu_active": [
+            "admin.blog.*"
+        ],
+        "submenu": [
+            {
+                "keyword": [
+                    "Add Blog",
+                    "New post",
+                    "Write article"
+                ],
+                "title": "Add New Blog",
+                "route_name": "admin.blog.create",
+                "menu_active": "admin.blog.create"
+            },
+            {
+                "keyword": [
+                    "All Blogs",
+                    "Posts"
+                ],
+                "title": "All Blogs",
+                "route_name": "admin.blog.index",
+                "menu_active": [
+                    "admin.blog.index",
+                    "admin.blog.edit"
+                ]
+            },
+            {
+                "keyword": [
+                    "Published Blogs"
+                ],
+                "title": "Published",
+                "route_name": "admin.blog.published",
+                "menu_active": "admin.blog.published"
+            },
+            {
+                "keyword": [
+                    "Draft Blogs"
+                ],
+                "title": "Drafts",
+                "route_name": "admin.blog.draft",
+                "menu_active": "admin.blog.draft"
+            },
+            {
+                "keyword": [
+                    "Blog Categories",
+                    "Category"
+                ],
+                "title": "Categories",
+                "route_name": "admin.blog.category.index",
+                "menu_active": "admin.blog.category.*"
+            }
+        ]
+    },
+    "contact": {
+        "header": "Communication",
+        "keyword": [
+            "Contact",
+            "Messages",
+            "Inbox",
+            "Contact form",
+            "Enquiry"
+        ],
+        "title": "Contact Messages",
+        "icon": "bx bx-envelope",
+        "menu_active": "admin.contact.*",
+        "submenu": [
+            {
+                "keyword": [
+                    "All Messages",
+                    "Inbox"
+                ],
+                "title": "All Messages",
+                "route_name": "admin.contact.index",
+                "menu_active": [
+                    "admin.contact.index",
+                    "admin.contact.details"
+                ]
+            },
+            {
+                "keyword": [
+                    "Unread Messages",
+                    "New messages"
+                ],
+                "title": "Unread Messages",
+                "route_name": "admin.contact.unread",
+                "menu_active": "admin.contact.unread"
+            },
+            {
+                "keyword": [
+                    "Replied Messages",
+                    "Answered"
+                ],
+                "title": "Replied Messages",
+                "route_name": "admin.contact.replied",
+                "menu_active": "admin.contact.replied"
+            }
+        ]
+    },
+    "subscriber": {
+        "keyword": [
+            "Newsletter",
+            "Subscribers",
+            "Subscriber",
+            "Email list"
+        ],
+        "title": "Subscribers",
+        "icon": "bx bx-mail-send",
+        "route_name": "admin.subscriber.index",
+        "menu_active": "admin.subscriber.*"
+    },
+    "visitors": {
+        "keyword": [
+            "Visitors",
+            "Visitor analytics",
+            "IP",
+            "Traffic",
+            "Statistics"
+        ],
+        "title": "Visitors",
+        "icon": "bx bx-map-pin",
+        "menu_active": "admin.visitors.*",
+        "submenu": [
+            {
+                "keyword": [
+                    "All Visitors",
+                    "Visitor list",
+                    "IP log"
+                ],
+                "title": "All Visitors",
+                "route_name": "admin.visitors.index",
+                "menu_active": "admin.visitors.index"
+            },
+            {
+                "keyword": [
+                    "Statistics",
+                    "Charts",
+                    "Countries",
+                    "Browsers",
+                    "Monthly visits"
+                ],
+                "title": "Statistics",
+                "route_name": "admin.visitors.statistics",
+                "menu_active": "admin.visitors.statistics"
+            }
+        ]
+    },
+    "settings": {
+        "header": "System Setting",
+        "keyword": [
+            "Settings",
+            "Setting",
+            "Configuration",
+            "System setting"
+        ],
+        "title": "Settings",
+        "icon": "bx bx-cog",
+        "menu_active": [
+            "admin.setting.general",
+            "admin.setting.logo.icon",
+            "admin.setting.ip.blocklist",
+            "admin.setting.isp.blocklist",
+            "admin.extensions.*"
+        ],
+        "submenu": [
+            {
+                "keyword": [
+                    "General Setting",
+                    "Site name",
+                    "Currency",
+                    "Timezone",
+                    "Pagination",
+                    "Colors"
+                ],
+                "title": "General",
+                "route_name": "admin.setting.general",
+                "menu_active": "admin.setting.general"
+            },
+            {
+                "keyword": [
+                    "Logo",
+                    "Favicon",
+                    "Site logo",
+                    "Icon"
+                ],
+                "title": "Logo & Favicon",
+                "route_name": "admin.setting.logo.icon",
+                "menu_active": "admin.setting.logo.icon"
+            },
+            {
+                "keyword": [
+                    "IP Blocklist",
+                    "Blacklist",
+                    "Blocked IP",
+                    "Access control",
+                    "Security"
+                ],
+                "title": "IP Blocklist",
+                "route_name": "admin.setting.ip.blocklist",
+                "menu_active": "admin.setting.ip.blocklist*"
+            },
+            {
+                "keyword": [
+                    "ISP Blocklist",
+                    "ISP",
+                    "Organization",
+                    "Bot network",
+                    "Proxy"
+                ],
+                "title": "ISP Blocklist",
+                "route_name": "admin.setting.isp.blocklist",
+                "menu_active": "admin.setting.isp.blocklist*"
+            },
+            {
+                "keyword": [
+                    "Extensions",
+                    "Plugins",
+                    "Third party",
+                    "Tawk",
+                    "Recaptcha",
+                    "Chat widget"
+                ],
+                "title": "Extensions",
+                "route_name": "admin.extensions.index",
+                "menu_active": "admin.extensions.*"
+            }
+        ]
+    },
+    "notifications": {
+        "keyword": [
+            "Notifications",
+            "Notification",
+            "Email",
+            "SMS",
+            "Push",
+            "Send notification",
+            "Notification template"
+        ],
+        "title": "Notifications",
+        "icon": "bx bx-bell",
+        "menu_active": [
+            "admin.users.notification.*",
+            "admin.report.notification.*",
+            "admin.setting.notification.*"
+        ],
+        "submenu": [
+            {
+                "keyword": [
+                    "Send Notification",
+                    "Notify users",
+                    "Email users",
+                    "SMS users",
+                    "Push users"
+                ],
+                "title": "Send Notification",
+                "route_name": "admin.users.notification.all",
+                "menu_active": "admin.users.notification.all*"
+            },
+            {
+                "keyword": [
+                    "Notification History",
+                    "Sent notifications",
+                    "Notification log"
+                ],
+                "title": "Notification History",
+                "route_name": "admin.report.notification.history",
+                "menu_active": "admin.report.notification.history*"
+            },
+            {
+                "keyword": [
+                    "Notification Settings",
+                    "Email settings",
+                    "SMS settings",
+                    "Push settings",
+                    "Notification templates"
+                ],
+                "title": "Settings",
+                "route_name": "admin.setting.notification.global.email",
+                "menu_active": "admin.setting.notification.*"
+            }
+        ]
+    },
+    "user_manual": {
+        "keyword": [
+            "User Manual",
+            "Help",
+            "Guide",
+            "Documentation",
+            "How to use",
+            "Instructions"
+        ],
+        "title": "User Manual",
+        "icon": "bx bx-book-open",
+        "route_name": "admin.manual",
+        "menu_active": "admin.manual"
+    }
+}

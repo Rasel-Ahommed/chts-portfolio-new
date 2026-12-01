@@ -1,0 +1,247 @@
+{
+    "dashboard": {
+        "keyword": [
+            "Dashboard",
+            "Home",
+            "Control center",
+            "Admin overview"
+        ],
+        "title": "Dashboard",
+        "subtitle": "Open the admin dashboard.",
+        "icon": "bx bx-home-circle",
+        "route_name": "admin.dashboard"
+    },
+    "general_setting": {
+        "keyword": [
+            "General Setting",
+            "Site title",
+            "Currency",
+            "Timezone",
+            "Pagination",
+            "Base color",
+            "Secondary color",
+            "Visitor throttle",
+            "Rate limit",
+            "Bot protection"
+        ],
+        "title": "General Setting",
+        "subtitle": "Configure site title, currency, colors, timezone, and visitor throttle.",
+        "icon": "bx bx-cog",
+        "route_name": "admin.setting.general"
+    },
+    "logo_favicon": {
+        "keyword": [
+            "Logo",
+            "Favicon",
+            "Branding",
+            "Site icon"
+        ],
+        "title": "Logo & Favicon",
+        "subtitle": "Upload your logo and favicon here.",
+        "icon": "bx bx-image",
+        "route_name": "admin.setting.logo.icon"
+    },
+    "seo_configuration": {
+        "keyword": [
+            "SEO",
+            "Meta keywords",
+            "Meta description",
+            "Social title",
+            "Social description"
+        ],
+        "title": "SEO",
+        "subtitle": "Configure meta tags and social sharing data.",
+        "icon": "bx bx-search-alt",
+        "route_name": "admin.seo"
+    },
+    "ip_blocklist": {
+        "keyword": [
+            "IP Blocklist",
+            "Blacklist",
+            "Blocked IP",
+            "Security"
+        ],
+        "title": "IP Blocklist",
+        "subtitle": "Add IPs that should be blocked from the entire site.",
+        "icon": "bx bx-block",
+        "route_name": "admin.setting.ip.blocklist"
+    },
+    "isp_blocklist": {
+        "keyword": [
+            "ISP Blocklist",
+            "ISP",
+            "Organization",
+            "Proxy",
+            "Bot network"
+        ],
+        "title": "ISP Blocklist",
+        "subtitle": "Block providers or organizations that behave like bots.",
+        "icon": "bx bx-shield-quarter",
+        "route_name": "admin.setting.isp.blocklist"
+    },
+    "manage_pages": {
+        "keyword": [
+            "Manage Pages",
+            "Static pages",
+            "Page builder"
+        ],
+        "title": "Manage Pages",
+        "subtitle": "Create and edit static page records.",
+        "icon": "bx bx-file",
+        "route_name": "admin.frontend.manage.pages"
+    },
+    "manage_frontend": {
+        "keyword": [
+            "Manage Frontend",
+            "Homepage",
+            "Sections",
+            "Hero",
+            "About",
+            "Footer"
+        ],
+        "title": "Manage Frontend",
+        "subtitle": "Edit the homepage section content.",
+        "icon": "bx bx-layout",
+        "route_name": "admin.frontend.index"
+    },
+    "extensions": {
+        "keyword": [
+            "Extensions",
+            "Plugins",
+            "Third party",
+            "Chat widget"
+        ],
+        "title": "Extensions",
+        "subtitle": "Configure third-party scripts and integrations.",
+        "icon": "bx bx-plug",
+        "route_name": "admin.extensions.index"
+    },
+    "robots": {
+        "keyword": [
+            "Robots",
+            "Robots.txt",
+            "Crawler",
+            "Search engine"
+        ],
+        "title": "Robots.txt",
+        "subtitle": "Manage the robots.txt content.",
+        "icon": "bx bx-file-blank",
+        "route_name": "admin.setting.robot"
+    },
+    "sitemap": {
+        "keyword": [
+            "Sitemap",
+            "Sitemap.txt",
+            "Crawler",
+            "Search engine"
+        ],
+        "title": "Sitemap.txt",
+        "subtitle": "Manage the sitemap.txt content.",
+        "icon": "bx bx-sitemap",
+        "route_name": "admin.setting.sitemap"
+    },
+    "notifications": {
+        "keyword": [
+            "Notifications",
+            "Unread notifications",
+            "Notification history"
+        ],
+        "title": "Notifications",
+        "subtitle": "View admin notifications and activity.",
+        "icon": "bx bx-bell",
+        "route_name": "admin.notifications"
+    },
+    "profile": {
+        "keyword": [
+            "Profile",
+            "My profile",
+            "Account"
+        ],
+        "title": "My Profile",
+        "subtitle": "Update admin profile details.",
+        "icon": "bx bx-user",
+        "route_name": "admin.profile"
+    },
+    "password": {
+        "keyword": [
+            "Password",
+            "Change password",
+            "Security"
+        ],
+        "title": "Change Password",
+        "subtitle": "Update the admin password.",
+        "icon": "bx bx-key",
+        "route_name": "admin.password"
+    },
+    "user_manual": {
+        "keyword": [
+            "User Manual",
+            "Help",
+            "Guide",
+            "Documentation",
+            "How to use",
+            "Instructions"
+        ],
+        "title": "User Manual",
+        "subtitle": "Learn how every module in this panel works.",
+        "icon": "bx bx-book-open",
+        "route_name": "admin.manual"
+    },
+    "contact_messages": {
+        "keyword": [
+            "Contact Messages",
+            "Inbox",
+            "Contact form",
+            "Enquiries",
+            "Messages"
+        ],
+        "title": "Contact Messages",
+        "subtitle": "View messages submitted from the contact page.",
+        "icon": "bx bx-envelope",
+        "route_name": "admin.contact.index"
+    },
+    "blog_all": {
+        "keyword": [
+            "Blog",
+            "Blogs",
+            "Posts",
+            "Articles"
+        ],
+        "title": "All Blogs",
+        "subtitle": "Manage blog posts shown on the website.",
+        "icon": "bx bx-news",
+        "route_name": "admin.blog.index"
+    },
+    "blog_create": {
+        "keyword": [
+            "Add Blog",
+            "New post",
+            "Write article"
+        ],
+        "title": "Add New Blog",
+        "subtitle": "Write and publish a new blog post.",
+        "icon": "bx bx-edit",
+        "route_name": "admin.blog.create"
+    },
+    "blog_category": {
+        "keyword": [
+            "Blog Categories",
+            "Blog category"
+        ],
+        "title": "Blog Categories",
+        "subtitle": "Organise blog posts into categories.",
+        "icon": "bx bx-category",
+        "route_name": "admin.blog.category.index"
+    },
+    "newsletter_subscribers": {
+        "keyword": [
+            "Newsletter",
+            "Subscribers",
+            "Email list"
+        ],
+        "title": "Newsletter Subscribers",
+        "subtitle": "View and export newsletter subscribers.",
+        "icon": "bx bx-mail-send",
+        "route_name": "admin.subscriber.index"
+    }
+}

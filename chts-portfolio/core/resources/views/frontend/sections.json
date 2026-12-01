@@ -1,0 +1,67 @@
+{
+    "hero": {
+        "builder": true,
+        "name": "Hero Section",
+        "content": {
+            "images": {
+                "image": {
+                    "size": "1180x600"
+                }
+            },
+            "heading": "text",
+            "subheading": "textarea"
+        }
+    },
+    "about": {
+        "builder": true,
+        "name": "About Us",
+        "content": {
+            "images": {
+                "image": {
+                    "size": "840x840"
+                }
+            },
+            "heading": "text",
+            "description": "textarea-nic"
+        }
+    },
+    "features": {
+        "builder": true,
+        "name": "Features Section",
+        "content": {
+            "heading": "text",
+            "subheading": "textarea"
+        },
+        "element": {
+            "modal": true,
+            "icon": "icon",
+            "title": "text",
+             "select":{
+                "name":"trx_type",
+                "options":{
+                  "deposit":"Deposit",
+                  "withdraw":"Withdraw"
+                }
+            },
+            "description": "textarea-nic"
+        }
+    },
+    "footer": {
+        "builder": true,
+        "name": "Footer",
+        "content": {
+            "copyright_text": "text"
+        }
+    },
+    "policy_pages": {
+        "builder": true,
+        "no_selection": true,
+        "name": "Policy Pages",
+        "element": {
+            "modal": false,
+            "title": "text",
+            "slug": "title",
+            "details": "textarea-nic"
+        }
+    }
+}
