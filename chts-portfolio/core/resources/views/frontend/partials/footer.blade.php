@@ -54,7 +54,7 @@
                                             data-widget_type="mivon-buttons.default">
                                             <div class="elementor-widget-container">
                                                 <div class="">
-                                                    <a href="#"
+                                                    <a href="{{ route('contact') }}"
                                                         class="mil-btn text-uppercase fs-14 fw-500 butn-arrow butn-rounded">
                                                         <span>Get In Touch</span>
                                                         <span class="arrow-icon">
@@ -84,7 +84,7 @@
                                                 data-id="a467728" data-element_type="widget" data-e-type="widget"
                                                 data-widget_type="mivon-header-logo.default">
                                                 <div class="elementor-widget-container">
-                                                    <a href="#" class="logo">
+                                                    <a href="{{ route('home') }}" class="logo" aria-label="CHTS home">
                                                         <img data-lazyloaded="1"
                                                             src="data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs="
                                                             loading="lazy" data-src="{{ asset('assets/frontend/images/brand/logo-light.png') }}"
@@ -117,7 +117,7 @@
                                                 data-widget_type="mivon-tags-one.default">
                                                 <div class="elementor-widget-container">
                                                     <div class="tags-style1">
-                                                        <a href="#"> services </a> <a href="#"> about us
+                                                        <a href="{{ route('work') }}"> services </a> <a href="{{ route('team') }}"> about us
                                                         </a> <a href="{{ route('contact') }}"> contact </a> <a href="{{ route('privacy.policy') }}"> privacy policy </a>
                                                     </div>
                                                 </div>

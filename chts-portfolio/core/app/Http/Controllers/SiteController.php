@@ -8,6 +8,7 @@ use App\Models\AdminNotification;
 use App\Models\Blog;
 use App\Models\BlogCategory;
 use App\Models\Contact;
+use App\Models\Page;
 use App\Models\Subscriber;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -20,7 +21,8 @@ class SiteController extends Controller
         VisitorRecorder::record();
 
         $latestBlogs = Blog::published()->with('category')->orderBy('is_pinned', 'desc')->orderBy('published_at', 'desc')->take(7)->get();
-        return view('frontend.home', compact('latestBlogs'));
+        $seoContents = $this->pageSeo('/', 'Classical Hunter Tech Solutions (CHTS) builds custom software, AI automation, web applications and network architecture for businesses in Bangladesh and worldwide.');
+        return view('frontend.home', compact('latestBlogs', 'seoContents'));
     }
 
     public function work()
@@ -28,7 +30,8 @@ class SiteController extends Controller
         VisitorRecorder::record();
 
         $pageTitle = 'Works';
-        return view('frontend.work', compact('pageTitle'));
+        $seoContents = $this->pageSeo('work', 'Explore CHTS projects: AI chat automation, restaurant POS, PTE/IELTS learning platform, e-commerce and pharmacy management software built for real businesses.');
+        return view('frontend.work', compact('pageTitle', 'seoContents'));
     }
 
     public function team()
@@ -36,7 +39,8 @@ class SiteController extends Controller
         VisitorRecorder::record();
 
         $pageTitle = 'Team';
-        return view('frontend.team', compact('pageTitle'));
+        $seoContents = $this->pageSeo('team', 'Meet the CHTS team — the leadership, engineers and partners behind Classical Hunter Tech Solutions\' custom software and AI automation projects.');
+        return view('frontend.team', compact('pageTitle', 'seoContents'));
     }
 
     public function blog(Request $request)
@@ -76,7 +80,8 @@ class SiteController extends Controller
             ->orderBy('name')
             ->get();
 
-        return view('frontend.blog', compact('pageTitle', 'blogs', 'categories', 'activeCategory'));
+        $seoContents = $this->pageSeo('blog', 'Insights from CHTS on AI automation, custom software, digital transformation and technology trends for growing businesses.');
+        return view('frontend.blog', compact('pageTitle', 'blogs', 'categories', 'activeCategory', 'seoContents'));
     }
 
     public function blogDetails($slug)
@@ -105,10 +110,17 @@ class SiteController extends Controller
             ->get();
 
         $seoContents = (object) [
-            'description' => $blog->meta_description ?: $blog->short_description,
-            'keywords'    => $blog->meta_keywords ? (array) $blog->meta_keywords : ($blog->tags ? (array) $blog->tags : []),
-            'title'       => $pageTitle,
-            'image'       => $blog->image_url,
+            'description'        => $blog->meta_description ?: $blog->short_description,
+            'keywords'           => $blog->meta_keywords ? (array) $blog->meta_keywords : ($blog->tags ? (array) $blog->tags : []),
+            'title'              => $pageTitle,
+            'social_title'       => $blog->meta_title ?: $blog->title,
+            'social_description' => $blog->meta_description ?: $blog->short_description,
+            'image'              => $blog->image_url,
+            'og_type'            => 'article',
+            'author'             => $blog->author ?: 'CHTS Team',
+            'published_time'     => $blog->published_at->toAtomString(),
+            'modified_time'      => $blog->updated_at->toAtomString(),
+            'section'            => $blog->category?->name,
         ];
 
         return view('frontend.blog_details', compact('pageTitle', 'blog', 'previousBlog', 'nextBlog', 'relatedBlogs', 'seoContents'));
@@ -130,7 +142,8 @@ class SiteController extends Controller
         VisitorRecorder::record();
 
         $pageTitle = 'Contact';
-        return view('frontend.contact', compact('pageTitle'));
+        $seoContents = $this->pageSeo('contact', 'Contact Classical Hunter Tech Solutions in Dhaka. Tell us about your project — we reply within 24 hours. Call +880 1791-433064 or email contact@chtsltd.com.');
+        return view('frontend.contact', compact('pageTitle', 'seoContents'));
     }
 
     public function contactSubmit(Request $request)
@@ -244,6 +257,56 @@ class SiteController extends Controller
         $subscriber->save();
 
         return $this->contactResponse($request, 'success', $successMessage);
+    }
+
+    public function sitemap()
+    {
+        $urls = [
+            ['loc' => route('home'), 'priority' => '1.0', 'changefreq' => 'weekly'],
+            ['loc' => route('work'), 'priority' => '0.8', 'changefreq' => 'monthly'],
+            ['loc' => route('team'), 'priority' => '0.6', 'changefreq' => 'monthly'],
+            ['loc' => route('blog'), 'priority' => '0.8', 'changefreq' => 'weekly'],
+            ['loc' => route('contact'), 'priority' => '0.7', 'changefreq' => 'yearly'],
+            ['loc' => route('privacy.policy'), 'priority' => '0.3', 'changefreq' => 'yearly'],
+        ];
+
+        $categories = BlogCategory::active()->whereHas('blogs', function ($query) {
+            $query->published();
+        })->get();
+        foreach ($categories as $category) {
+            $urls[] = ['loc' => route('blog', ['category' => $category->slug]), 'priority' => '0.5', 'changefreq' => 'weekly'];
+        }
+
+        $blogs = Blog::published()->orderBy('published_at', 'desc')->get(['slug', 'updated_at', 'published_at']);
+        foreach ($blogs as $blog) {
+            $urls[] = [
+                'loc'        => route('blog.details', $blog->slug),
+                'lastmod'    => ($blog->updated_at ?? $blog->published_at)->toAtomString(),
+                'priority'   => '0.7',
+                'changefreq' => 'monthly',
+            ];
+        }
+
+        return response()->view('frontend.sitemap', compact('urls'))->header('Content-Type', 'application/xml; charset=UTF-8');
+    }
+
+    public function robots()
+    {
+        // Admin → Settings → Robots writes a robots.txt file to the web root; that file is served
+        // directly and overrides this default.
+        $content = "User-agent: *\nAllow: /\nDisallow: /admin\n\nSitemap: " . route('sitemap') . "\n";
+        return response($content, 200)->header('Content-Type', 'text/plain; charset=UTF-8');
+    }
+
+    protected function pageSeo($slug, $defaultDescription = null)
+    {
+        // Per-page SEO saved in Admin → Frontend → Manage Pages → SEO.
+        // Empty fields fall back to a page-specific default description.
+        $seo = (object) (array) (Page::where('slug', $slug)->first()?->seo_content ?? []);
+        if (empty($seo->description) && $defaultDescription) {
+            $seo->description = $defaultDescription;
+        }
+        return $seo;
     }
 
     protected function contactResponse($request, $type, $message, $status = 200)

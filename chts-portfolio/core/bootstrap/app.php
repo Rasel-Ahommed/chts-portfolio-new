@@ -31,6 +31,10 @@ return Application::configure(basePath: dirname(__DIR__))
         }
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->web(prepend: [
+            \App\Http\Middleware\ForceSsl::class,
+        ]);
+
         $middleware->web(append: [
             \App\Http\Middleware\BlockBlacklistedIp::class,
             \App\Http\Middleware\BlockBlacklistedIsp::class,

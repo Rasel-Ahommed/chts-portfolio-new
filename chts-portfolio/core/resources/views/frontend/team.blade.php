@@ -620,6 +620,3 @@
         </div>
     </div>
 @endsection
-
-
-

@@ -41,6 +41,16 @@ class AppServiceProvider extends ServiceProvider
             ]);
         });
 
+        view()->composer(['frontend.layouts.master', 'frontend.partials.cookie'], function ($view) {
+            static $cookie = false;
+            if ($cookie === false) {
+                $cookie = Frontend::where('data_keys', 'cookie.data')->first()?->data_values;
+            }
+            $view->with('cookie', $cookie);
+            // Consent is required for analytics whenever the cookie banner is switched on in admin
+            $view->with('cookieConsentRequired', $cookie && ($cookie->status ?? 0) == Status::ENABLE);
+        });
+
         view()->composer('frontend.partials.seo', function ($view) {
             $seo = Frontend::where('data_keys', 'seo.data')->first();
             $view->with('seo', $seo ? $seo->data_values : $seo);

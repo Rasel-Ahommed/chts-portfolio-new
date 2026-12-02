@@ -6,16 +6,10 @@
 @endphp
 
 @push('meta')
-    <meta property="og:type" content="article">
-    <meta property="og:title" content="{{ $seoContents->title }}">
-    <meta property="og:description" content="{{ $seoContents->description }}">
-    <meta property="og:image" content="{{ $seoContents->image }}">
-    <meta property="og:url" content="{{ route('blog.details', $blog->slug) }}">
     <meta property="article:published_time" content="{{ $blog->published_at->toIso8601String() }}">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ $seoContents->title }}">
-    <meta name="twitter:description" content="{{ $seoContents->description }}">
-    <meta name="twitter:image" content="{{ $seoContents->image }}">
+    @if ($blog->category)
+        <meta property="article:section" content="{{ $blog->category->name }}">
+    @endif
 @endpush
 
 @section('content')

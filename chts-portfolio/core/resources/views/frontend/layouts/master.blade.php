@@ -2,28 +2,66 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
 <head>
+    @if (!in_array(request()->getHost(), ['localhost', '127.0.0.1']))
+        {{-- Google tag (GTM-MV4J7WLX) with Consent Mode v2. Skipped on localhost so local testing doesn't count as visits.
+             When the cookie banner is enabled (Admin → Cookie), analytics only loads after the visitor clicks "Accept". --}}
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('consent', 'default', {
+                ad_storage: 'denied',
+                ad_user_data: 'denied',
+                ad_personalization: 'denied',
+                analytics_storage: 'denied'
+            });
+
+            window.chtsLoadAnalytics = function () {
+                if (window.chtsAnalyticsLoaded) return;
+                window.chtsAnalyticsLoaded = true;
+                gtag('consent', 'update', { analytics_storage: 'granted' });
+                var tag = document.createElement('script');
+                tag.async = true;
+                tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MV4J7WLX';
+                document.head.appendChild(tag);
+                gtag('js', new Date());
+            };
+
+            (function () {
+                var consentRequired = @json($cookieConsentRequired ?? false);
+                var cookies = '; ' + document.cookie;
+                var granted = cookies.indexOf('; chts_cookie_consent=granted') !== -1 || cookies.indexOf('; chts_cookie_accepted=1') !== -1;
+                if (!consentRequired || granted) {
+                    window.chtsLoadAnalytics();
+                }
+            })();
+        </script>
+    @endif
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ __(gs('site_name')) }}@if (!empty($pageTitle))
-            - {{ __($pageTitle) }}
-        @endif
-    </title>
-    <meta name='robots' content='max-image-preview:large' />
-    <meta name="description"
-        content="{{ $seoContents->description ?? 'Classical Hunter Tech Solutions — custom software, web development and digital services that help your business grow.' }}" />
-    @if (!empty($seoContents->keywords))
-        <meta name="keywords" content="{{ implode(', ', (array) $seoContents->keywords) }}" />
-    @endif
+    <title>{{ !empty($pageTitle) ? __($pageTitle) . ' | ' . gs('site_name') : gs('site_name') . ' | ' . __('Custom Software, AI Automation & Web Development') }}</title>
+    @include('frontend.partials.seo')
     @stack('meta')
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/main.css') }}">
-    <link rel="canonical" href="{{ url()->current() }}" />
-    <link rel="icon" type="image/png" href="{{ asset('assets/frontend/images/brand/favicon-32.png') }}" sizes="32x32" />
-    <link rel="icon" type="image/png" href="{{ asset('assets/frontend/images/brand/favicon-192.png') }}" sizes="192x192" />
-    <link rel="apple-touch-icon" href="{{ asset('assets/frontend/images/brand/favicon-180.png') }}" />
-    <meta name="msapplication-TileImage" content="{{ asset('assets/frontend/images/brand/favicon-192.png') }}" />
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/main.css') }}?v={{ @filemtime('assets/frontend/css/main.css') }}">
     @stack('style-lib')
     @stack('style')
+    <style>
+        /* Hide the page scrollbar on the frontend; scrolling (wheel, touch, keyboard) still works */
+        html,
+        body,
+        #smooth-wrapper {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        html::-webkit-scrollbar,
+        body::-webkit-scrollbar,
+        #smooth-wrapper::-webkit-scrollbar {
+            display: none;
+            width: 0;
+            height: 0;
+        }
+    </style>
 </head>
 
 <body
@@ -55,8 +93,60 @@
         </div>
     </div>
 
-    <script src="{{ asset('assets/frontend/js/main.js') }}"></script>
+    <script src="{{ asset('assets/frontend/js/main.js') }}?v={{ @filemtime('assets/frontend/js/main.js') }}"></script>
+    <script>
+        // Mobile: the browser address bar showing/hiding changes the window height while scrolling.
+        // Without this, every such change re-measures all pinned sections and makes the page jump.
+        if (window.ScrollTrigger) {
+            ScrollTrigger.config({ ignoreMobileResize: true });
 
+            // Phones/tablets: let GSAP drive touch scrolling so scroll-linked effects (the projects
+            // "folding" slider) move in the same frame as the page instead of lagging behind and shaking.
+            // isTouch === 1 means touch-only devices; laptops/desktops keep native scrolling.
+            if (ScrollTrigger.isTouch === 1) {
+                ScrollTrigger.normalizeScroll(true);
+            }
+        }
+    </script>
+    <style>
+        @media (max-width: 767px) {
+            /* Projects slider: the floating round thumbnail overlaps the slide image on phones */
+            .snap-slider-thumbs {
+                display: none !important;
+            }
+        }
+    </style>
+
+    <script>
+        // Lock page scrolling while the full-screen menu (.hamenu) is open
+        (function() {
+            "use strict";
+            var menu = document.querySelector('.hamenu');
+            if (!menu) return;
+
+            var setLocked = function(locked) {
+                document.documentElement.classList.toggle('menu-scroll-lock', locked);
+                var smoother = window.ScrollSmoother && ScrollSmoother.get();
+                if (smoother) smoother.paused(locked);
+            };
+
+            new MutationObserver(function() {
+                setLocked(menu.classList.contains('open'));
+            }).observe(menu, { attributes: true, attributeFilter: ['class'] });
+        })();
+    </script>
+    <style>
+        html.menu-scroll-lock,
+        html.menu-scroll-lock body {
+            overflow: hidden !important;
+            overscroll-behavior: none;
+        }
+
+        .hamenu {
+            overscroll-behavior: contain;
+        }
+    </style>
+    @include('frontend.partials.cookie')
     @include('partials.notify')
     @stack('script-lib')
     @stack('script')

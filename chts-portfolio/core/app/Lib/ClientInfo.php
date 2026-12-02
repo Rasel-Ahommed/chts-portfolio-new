@@ -50,7 +50,8 @@ class ClientInfo{
 
         return Cache::remember("client_isp_info:{$ip}", now()->addDay(), function () use ($ip) {
             try {
-                $response = Http::timeout(3)->retry(1, 100)->get("https://ip-api.com/json/{$ip}", [
+                // ip-api.com's free plan only serves plain http (https returns 403 "SSL unavailable")
+                $response = Http::timeout(2)->get("http://ip-api.com/json/{$ip}", [
                     'fields' => 'status,message,isp,org,query',
                 ]);
             } catch (\Throwable $throwable) {

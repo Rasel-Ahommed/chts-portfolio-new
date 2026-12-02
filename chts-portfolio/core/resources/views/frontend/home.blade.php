@@ -1,10 +1,17 @@
 @extends('frontend.layouts.master')
 
+@push('meta')
+    {{-- Largest above-the-fold image: start downloading it before the CSS is parsed --}}
+    <link rel="preload" as="image" href="{{ asset('assets/frontend/images/w1.webp') }}" fetchpriority="high">
+    <link rel="preload" as="image" href="{{ asset('assets/frontend/images/hero/illustration.webp') }}">
+@endpush
+
 @section('content')
     <!-- Hero (banner-style-one, from Adixa) -->
     <div class="banner-style-one">
+        <h1 class="visually-hidden">Classical Hunter Tech Solutions — custom software, AI automation, web development and network architecture</h1>
         <div class="shape"><img alt="" width="800" height="805" decoding="async"
-                src="{{ asset('assets/frontend/images/hero/illustration.png') }}" /></div>
+                src="{{ asset('assets/frontend/images/hero/illustration.webp') }}" /></div>
         <div class="container">
             <div class="content">
                 <div class="row align-center">
@@ -41,7 +48,7 @@
                     <div class="elementor-widget-container">
                         <div class="o-hidden border-radius-80px h-700px hero-animate">
                             <div class="bg-img background-position-center h-800px"
-                                style="background-image: url('{{ asset('assets/frontend/images/w1.jpg') }}');" data-speed="0.5" data-lag="0">
+                                style="background-image: url('{{ asset('assets/frontend/images/w1.webp') }}');" data-speed="0.5" data-lag="0">
                             </div>
                         </div>
                     </div>
@@ -277,9 +284,9 @@
                                 data-widget_type="mivon-buttons.default">
                                 <div class="elementor-widget-container">
                                     <div class="">
-                                        <a href="#"
+                                        <a href="{{ route('work') }}"
                                             class="mil-btn text-uppercase fs-14 fw-500 butn-more d-flex align-items-center">
-                                            <span>See Services</span>
+                                            <span>See Works</span>
                                             <span class="arrow-icon">
                                                 <svg viewBox="0 0 24 24" fill="none"
                                                     xmlns="http://www.w3.org/2000/svg">
@@ -314,11 +321,11 @@
                                         <div class="glry-img pt-30px">
                                             <div id="tab-1" class="tab-img current border-radius-15px">
                                                 <div class="img fit-img h-250px border-radius-10px o-hidden">
-                                                    <a href="#">
+                                                    <a href="{{ route('contact') }}" aria-label="SEO Optimization - get in touch">
                                                         <img data-lazyloaded="1"
                                                             src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NTAiIGhlaWdodD0iNTMyIiB2aWV3Qm94PSIwIDAgOTUwIDUzMiI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgc3R5bGU9ImZpbGw6I2NmZDRkYjtmaWxsLW9wYWNpdHk6IDAuMTsiLz48L3N2Zz4="
                                                             decoding="async" loading="lazy"
-                                                            data-src="{{ asset('assets/frontend/images/s4-950x532.jpg') }}" alt=""
+                                                            data-src="{{ asset('assets/frontend/images/s4-950x532.jpg') }}" alt="SEO Optimization"
                                                             width="950" height="532" />
                                                     </a>
                                                 </div>
@@ -327,9 +334,9 @@
                                                         Optimize your website&#039;s structure, content, and
                                                         increase organic search rankings, and scale revenue.
                                                     </div>
-                                                    <a href="#" class="butn-arrow butn-full butn-rounded mt-15px">
+                                                    <a href="{{ route('contact') }}" class="butn-arrow butn-full butn-rounded mt-15px">
                                                         <span class="text-uppercase fs-14 fw-500">Read
-                                                            More</span>
+                                                            More<span class="visually-hidden"> about SEO Optimization</span></span>
                                                         <span class="arrow-icon">
                                                             <svg viewBox="0 0 24 24" fill="none"
                                                                 xmlns="http://www.w3.org/2000/svg">
@@ -350,11 +357,11 @@
 
                                             <div id="tab-2" class="tab-img border-radius-15px">
                                                 <div class="img fit-img h-250px border-radius-10px o-hidden">
-                                                    <a href="#">
+                                                    <a href="{{ route('contact') }}" aria-label="Product Development - get in touch">
                                                         <img data-lazyloaded="1"
                                                             src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NTAiIGhlaWdodD0iNzQzIiB2aWV3Qm94PSIwIDAgOTUwIDc0MyI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgc3R5bGU9ImZpbGw6I2NmZDRkYjtmaWxsLW9wYWNpdHk6IDAuMTsiLz48L3N2Zz4="
                                                             decoding="async" loading="lazy"
-                                                            data-src="{{ asset('assets/frontend/images/s3-1-950x743.jpg') }}" alt=""
+                                                            data-src="{{ asset('assets/frontend/images/s3-1-950x743.jpg') }}" alt="Product Development"
                                                             width="950" height="743" />
                                                     </a>
                                                 </div>
@@ -363,9 +370,9 @@
                                                         Build your physical or digital product from concept to
                                                         market reality, ensuring it looks beautiful, perfectly.
                                                     </div>
-                                                    <a href="#" class="butn-arrow butn-full butn-rounded mt-15px">
+                                                    <a href="{{ route('contact') }}" class="butn-arrow butn-full butn-rounded mt-15px">
                                                         <span class="text-uppercase fs-14 fw-500">Read
-                                                            More</span>
+                                                            More<span class="visually-hidden"> about Product Development</span></span>
                                                         <span class="arrow-icon">
                                                             <svg viewBox="0 0 24 24" fill="none"
                                                                 xmlns="http://www.w3.org/2000/svg">
@@ -385,12 +392,12 @@
                                             </div>
                                             <div id="tab-3" class="tab-img border-radius-15px">
                                                 <div class="img fit-img h-250px border-radius-10px o-hidden">
-                                                    <a href="#">
+                                                    <a href="{{ route('contact') }}" aria-label="Network Architecture - get in touch">
                                                         <img data-lazyloaded="1"
                                                             src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NTAiIGhlaWdodD0iNTQwIiB2aWV3Qm94PSIwIDAgOTUwIDU0MCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgc3R5bGU9ImZpbGw6I2NmZDRkYjtmaWxsLW9wYWNpdHk6IDAuMTsiLz48L3N2Zz4="
                                                             decoding="async" loading="lazy"
                                                             data-src="{{ asset('assets/frontend/images/network-architecture-950x540.jpg') }}"
-                                                            alt="" width="950" height="540" />
+                                                            alt="Network Architecture" width="950" height="540" />
                                                     </a>
                                                 </div>
                                                 <div class="cont">
@@ -398,9 +405,9 @@
                                                         Design secure, scalable network infrastructure that
                                                         keeps your business connected, protected, and ready to
                                                         grow.</div>
-                                                    <a href="#" class="butn-arrow butn-full butn-rounded mt-15px">
+                                                    <a href="{{ route('contact') }}" class="butn-arrow butn-full butn-rounded mt-15px">
                                                         <span class="text-uppercase fs-14 fw-500">Read
-                                                            More</span>
+                                                            More<span class="visually-hidden"> about Network Architecture</span></span>
                                                         <span class="arrow-icon">
                                                             <svg viewBox="0 0 24 24" fill="none"
                                                                 xmlns="http://www.w3.org/2000/svg">
@@ -420,11 +427,11 @@
                                             </div>
                                             <div id="tab-4" class="tab-img border-radius-15px">
                                                 <div class="img fit-img h-250px border-radius-10px o-hidden">
-                                                    <a href="#">
+                                                    <a href="{{ route('contact') }}" aria-label="Digital Marketing - get in touch">
                                                         <img data-lazyloaded="1"
                                                             src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NTAiIGhlaWdodD0iNjMzIiB2aWV3Qm94PSIwIDAgOTUwIDYzMyI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgc3R5bGU9ImZpbGw6I2NmZDRkYjtmaWxsLW9wYWNpdHk6IDAuMTsiLz48L3N2Zz4="
                                                             decoding="async" loading="lazy"
-                                                            data-src="{{ asset('assets/frontend/images/4-950x633.webp') }}" alt=""
+                                                            data-src="{{ asset('assets/frontend/images/4-950x633.webp') }}" alt="Digital Marketing"
                                                             width="950" height="633" />
                                                     </a>
                                                 </div>
@@ -432,9 +439,9 @@
                                                     <div class="p-15px fs-14">
                                                         Maximise your online presence with our
                                                         performance-driven digital marketing services.</div>
-                                                    <a href="#" class="butn-arrow butn-full butn-rounded mt-15px">
+                                                    <a href="{{ route('contact') }}" class="butn-arrow butn-full butn-rounded mt-15px">
                                                         <span class="text-uppercase fs-14 fw-500">Read
-                                                            More</span>
+                                                            More<span class="visually-hidden"> about Digital Marketing</span></span>
                                                         <span class="arrow-icon">
                                                             <svg viewBox="0 0 24 24" fill="none"
                                                                 xmlns="http://www.w3.org/2000/svg">
@@ -459,7 +466,7 @@
                                         <div class="cluom mb-30px current" data-tab="tab-1">
                                             <div class="info">
                                                 <div class="h2">
-                                                    <a href="#">
+                                                    <a href="{{ route('contact') }}">
                                                         <span>
                                                             Web Design
                                                         </span>
@@ -470,7 +477,7 @@
                                         <div class="cluom mb-30px" data-tab="tab-2">
                                             <div class="info">
                                                 <div class="h2">
-                                                    <a href="#">
+                                                    <a href="{{ route('contact') }}">
                                                         <span>
                                                             Custom Development
                                                         </span>
@@ -481,7 +488,7 @@
                                         <div class="cluom mb-30px" data-tab="tab-3">
                                             <div class="info">
                                                 <div class="h2">
-                                                    <a href="#">
+                                                    <a href="{{ route('contact') }}">
                                                         <span>
                                                             Network Architecture </span>
                                                     </a>
@@ -491,7 +498,7 @@
                                         <div class="cluom mb-30px" data-tab="tab-4">
                                             <div class="info">
                                                 <div class="h2">
-                                                    <a href="#">
+                                                    <a href="{{ route('contact') }}">
                                                         <span>
                                                             Digital Marketing </span>
                                                     </a>
@@ -743,19 +750,19 @@
                                             <img data-lazyloaded="1"
                                                 src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgc3R5bGU9ImZpbGw6I2NmZDRkYjtmaWxsLW9wYWNpdHk6IDAuMTsiLz48L3N2Zz4="
                                                 decoding="async" loading="lazy" data-src="{{ asset('assets/frontend/images/ceo.webp') }}"
-                                                alt="" width="200" height="200" />
+                                                alt="CHTS team member" width="200" height="200" />
                                         </div>
                                         <div class="fit-img">
                                             <img data-lazyloaded="1"
                                                 src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgc3R5bGU9ImZpbGw6I2NmZDRkYjtmaWxsLW9wYWNpdHk6IDAuMTsiLz48L3N2Zz4="
                                                 decoding="async" loading="lazy" data-src="{{ asset('assets/frontend/images/cto.webp') }}"
-                                                alt="" width="200" height="200" />
+                                                alt="CHTS team member" width="200" height="200" />
                                         </div>
                                         <div class="fit-img">
                                             <img data-lazyloaded="1"
                                                 src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgc3R5bGU9ImZpbGw6I2NmZDRkYjtmaWxsLW9wYWNpdHk6IDAuMTsiLz48L3N2Zz4="
                                                 decoding="async" loading="lazy" data-src="{{ asset('assets/frontend/images/sr-engineer.webp') }}"
-                                                alt="" width="200" height="200" />
+                                                alt="CHTS team member" width="200" height="200" />
                                         </div>
                                         <div class="fit-img">
                                             17+</div>
@@ -814,7 +821,7 @@
                                 data-widget_type="mivon-buttons.default">
                                 <div class="elementor-widget-container">
                                     <div class="">
-                                        <a href="#"
+                                        <a href="{{ route('team') }}"
                                             class="mil-btn text-uppercase fs-14 fw-500 butn-arrow butn-rounded">
                                             <span>Creative Minds</span>
                                             <span class="arrow-icon">
@@ -960,7 +967,7 @@
                                                         say about working with us.</p>
                                                 </div>
                                             </div>
-                                            <a href="#"
+                                            <a href="{{ route('contact') }}"
                                                 class="text-uppercase fs-14 fw-500 butn-arrow butn-rounded mt-30px">
                                                 <span>Get a quote</span>
                                                 <span class="arrow-icon">
@@ -993,7 +1000,7 @@
                                                                         src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDMiIGhlaWdodD0iMTIwMCIgdmlld0JveD0iMCAwIDkwMyAxMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBzdHlsZT0iZmlsbDojY2ZkNGRiO2ZpbGwtb3BhY2l0eTogMC4xOyIvPjwvc3ZnPg=="
                                                                         decoding="async" loading="lazy"
                                                                         data-src="{{ asset('assets/frontend/images/testimonial-4.webp') }}"
-                                                                        alt="" width="903" height="1200" />
+                                                                        alt="Client testimonial" width="903" height="1200" />
                                                                 </div>
                                                                 <div class="h6 fs-18">
                                                                     <span>
@@ -1010,7 +1017,7 @@
                                                                     src="data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs="
                                                                     decoding="async" loading="lazy"
                                                                     data-src="{{ asset('assets/frontend/images/fasttrack_international.webp') }}"
-                                                                    class="w-100px" alt="">
+                                                                    class="w-100px" alt="Fast Track International">
                                                             </a>
                                                         </div>
                                                         <div
@@ -1034,7 +1041,7 @@
                                                                         src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NTAiIGhlaWdodD0iNzU0IiB2aWV3Qm94PSIwIDAgOTUwIDc1NCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgc3R5bGU9ImZpbGw6I2NmZDRkYjtmaWxsLW9wYWNpdHk6IDAuMTsiLz48L3N2Zz4="
                                                                         decoding="async" loading="lazy"
                                                                         data-src="{{ asset('assets/frontend/images/testimonial-1.webp') }}"
-                                                                        alt="" width="950" height="754" />
+                                                                        alt="Client testimonial" width="950" height="754" />
                                                                 </div>
                                                                 <div class="h6 fs-18">
                                                                     <span>
@@ -1051,7 +1058,7 @@
                                                                     src="data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs="
                                                                     decoding="async" loading="lazy"
                                                                     data-src="{{ asset('assets/frontend/images/studyabroad.webp') }}"
-                                                                    class="w-100px" alt="">
+                                                                    class="w-100px" alt="Study Abroad Advisory">
                                                             </a>
                                                         </div>
                                                         <div
@@ -1075,7 +1082,7 @@
                                                                         src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4NzAiIGhlaWdodD0iMTIwMCIgdmlld0JveD0iMCAwIDg3MCAxMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBzdHlsZT0iZmlsbDojY2ZkNGRiO2ZpbGwtb3BhY2l0eTogMC4xOyIvPjwvc3ZnPg=="
                                                                         decoding="async" loading="lazy"
                                                                         data-src="{{ asset('assets/frontend/images/testimonial-3.webp') }}"
-                                                                        alt="" width="870" height="1200" />
+                                                                        alt="Client testimonial" width="870" height="1200" />
                                                                 </div>
                                                                 <div class="h6 fs-18">
                                                                     <span>
@@ -1091,7 +1098,7 @@
                                                                     src="data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs="
                                                                     decoding="async" loading="lazy"
                                                                     data-src="{{ asset('assets/frontend/images/mm2h.webp') }}" class="w-100px"
-                                                                    alt="">
+                                                                    alt="MM2H">
                                                             </div>
                                                         </div>
                                                         <div
@@ -1115,7 +1122,7 @@
                                                                         src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4NzAiIGhlaWdodD0iMTIwMCIgdmlld0JveD0iMCAwIDg3MCAxMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBzdHlsZT0iZmlsbDojY2ZkNGRiO2ZpbGwtb3BhY2l0eTogMC4xOyIvPjwvc3ZnPg=="
                                                                         decoding="async" loading="lazy"
                                                                         data-src="{{ asset('assets/frontend/images/testimonial-2.webp') }}"
-                                                                        alt="" width="870" height="1200" />
+                                                                        alt="Client testimonial" width="870" height="1200" />
                                                                 </div>
                                                                 <div class="h6 fs-18">
                                                                     <span>
@@ -1132,7 +1139,7 @@
                                                                     src="data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs="
                                                                     decoding="async" loading="lazy"
                                                                     data-src="{{ asset('assets/frontend/images/aipte.webp') }}" class="w-100px"
-                                                                    alt="">
+                                                                    alt="AI PTE">
                                                             </a>
                                                         </div>
                                                         <div
@@ -1166,17 +1173,17 @@
                             <div class="slide-har st1">
                                 <div class="box">
                                     <div class="item text-align-center">
-                                        <a href="javascript:void(0)"> <img data-lazyloaded="1"
+                                        <a role="img" aria-label="MM2H"> <img data-lazyloaded="1"
                                                 src="data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs="
                                                 decoding="async" loading="lazy"
-                                                data-src="{{ asset('assets/frontend/images/partners/mm2h.webp') }}" alt="">
+                                                data-src="{{ asset('assets/frontend/images/partners/mm2h.webp') }}" alt="MM2H">
                                         </a>
                                     </div>
                                     <div class="item text-align-center">
                                         <a target="_blank" href="https://arekta.studio/"> <img data-lazyloaded="1"
                                                 src="data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs="
                                                 decoding="async" loading="lazy"
-                                                data-src="{{ asset('assets/frontend/images/partners/arekta-studio.webp') }}" alt="">
+                                                data-src="{{ asset('assets/frontend/images/partners/arekta-studio.webp') }}" alt="Arekta Studio">
                                         </a>
                                     </div>
                                     <div class="item text-align-center">
@@ -1184,14 +1191,14 @@
                                                 src="data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs="
                                                 decoding="async" loading="lazy"
                                                 data-src="{{ asset('assets/frontend/images/partners/fast-track-international.webp') }}"
-                                                alt="">
+                                                alt="Fast Track International">
                                         </a>
                                     </div>
                                     <div class="item text-align-center">
                                         <a target="_blank" href="https://ieltspteai.com/"> <img data-lazyloaded="1"
                                                 src="data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs="
                                                 decoding="async" loading="lazy"
-                                                data-src="{{ asset('assets/frontend/images/partners/ai-pte.webp') }}" alt="">
+                                                data-src="{{ asset('assets/frontend/images/partners/ai-pte.webp') }}" alt="AI PTE">
                                         </a>
                                     </div>
                                     <div class="item text-align-center">
@@ -1199,30 +1206,30 @@
                                                 src="data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs="
                                                 decoding="async" loading="lazy"
                                                 data-src="{{ asset('assets/frontend/images/partners/study-abroad-advisory.webp') }}"
-                                                alt="">
+                                                alt="Study Abroad Advisory">
                                         </a>
                                     </div>
                                     <div class="item text-align-center">
                                         <a target="_blank" href="https://icdecorinterior.com/"> <img data-lazyloaded="1"
                                                 src="data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs="
                                                 decoding="async" loading="lazy" data-src="{{ asset('assets/frontend/images/partners/lc.webp') }}"
-                                                alt="">
+                                                alt="LC">
                                         </a>
                                     </div>
                                 </div>
                                 <div class="box">
                                     <div class="item text-align-center">
-                                        <a href="javascript:void(0)"> <img data-lazyloaded="1"
+                                        <a role="img" aria-label="MM2H"> <img data-lazyloaded="1"
                                                 src="data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs="
                                                 decoding="async" loading="lazy"
-                                                data-src="{{ asset('assets/frontend/images/partners/mm2h.webp') }}" alt="">
+                                                data-src="{{ asset('assets/frontend/images/partners/mm2h.webp') }}" alt="MM2H">
                                         </a>
                                     </div>
                                     <div class="item text-align-center">
                                         <a target="_blank" href="https://arekta.studio/"> <img data-lazyloaded="1"
                                                 src="data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs="
                                                 decoding="async" loading="lazy"
-                                                data-src="{{ asset('assets/frontend/images/partners/arekta-studio.webp') }}" alt="">
+                                                data-src="{{ asset('assets/frontend/images/partners/arekta-studio.webp') }}" alt="Arekta Studio">
                                         </a>
                                     </div>
                                     <div class="item text-align-center">
@@ -1231,14 +1238,14 @@
                                                 src="data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs="
                                                 decoding="async" loading="lazy"
                                                 data-src="{{ asset('assets/frontend/images/partners/fast-track-international.webp') }}"
-                                                alt="">
+                                                alt="Fast Track International">
                                         </a>
                                     </div>
                                     <div class="item text-align-center">
                                         <a target="_blank" href="https://ieltspteai.com/"> <img data-lazyloaded="1"
                                                 src="data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs="
                                                 decoding="async" loading="lazy"
-                                                data-src="{{ asset('assets/frontend/images/partners/ai-pte.webp') }}" alt="">
+                                                data-src="{{ asset('assets/frontend/images/partners/ai-pte.webp') }}" alt="AI PTE">
                                         </a>
                                     </div>
                                     <div class="item text-align-center">
@@ -1247,7 +1254,7 @@
                                                 src="data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs="
                                                 decoding="async" loading="lazy"
                                                 data-src="{{ asset('assets/frontend/images/partners/study-abroad-advisory.webp') }}"
-                                                alt="">
+                                                alt="Study Abroad Advisory">
                                         </a>
                                     </div>
                                     <div class="item text-align-center">
@@ -1255,7 +1262,7 @@
                                                 data-lazyloaded="1"
                                                 src="data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs="
                                                 decoding="async" loading="lazy"
-                                                data-src="{{ asset('assets/frontend/images/partners/lc.webp') }}" alt="">
+                                                data-src="{{ asset('assets/frontend/images/partners/lc.webp') }}" alt="LC">
                                         </a>
                                     </div>
                                 </div>
@@ -1471,7 +1478,7 @@
                                     <div class="">
                                         <a href="{{ route('blog') }}"
                                             class="mil-btn text-uppercase fs-14 fw-500 butn-more d-flex align-items-center">
-                                            <span>See More</span>
+                                            <span>See More<span class="visually-hidden"> blog articles</span></span>
                                             <span class="arrow-icon">
                                                 <svg viewBox="0 0 24 24" fill="none"
                                                     xmlns="http://www.w3.org/2000/svg">
@@ -1544,6 +1551,29 @@
 
 @push('style')
     <style>
+        /* "Innovations / Excellence / ..." values: on desktop the two lists sit side by side.
+           Keep them side by side on phones too (heading full width above) instead of one long column. */
+        @media (max-width: 767px) {
+            .elementor .e-3f4d94e-01aa6c6 {
+                flex-direction: row;
+                flex-wrap: wrap;
+                column-gap: 16px;
+            }
+
+            .elementor .e-8c21397-7a5597e {
+                width: 100%;
+            }
+
+            .elementor .e-85f4e95-5b3c2a3,
+            .elementor .e-6acc249-246cf62 {
+                width: calc(50% - 8px);
+            }
+
+            .e-3f4d94e-01aa6c6 .intro-style2 li {
+                white-space: nowrap;
+            }
+        }
+
         .blog-card-title {
             display: -webkit-box;
             -webkit-line-clamp: 2;
@@ -1552,4 +1582,96 @@
             overflow: hidden;
         }
     </style>
+@endpush
+
+@push('script')
+    <script>
+        (function() {
+            "use strict";
+
+            // Scroll-driven blog slider: while the blog section is on screen, vertical scrolling
+            // moves the existing Swiper cards sideways. When the last card is reached, normal
+            // vertical scrolling continues. Works the same in reverse. No markup or design changes.
+            window.addEventListener('load', function() {
+                var swiperEl = document.querySelector('.blog-style2 .swiper-container');
+                if (!swiperEl || !window.gsap || !window.ScrollTrigger) return;
+
+                var section = swiperEl.closest('.elementor-element-f28ea1a') || swiperEl;
+                var trigger = null;
+
+                // Elementor animates "transform" on containers (0.4s). Pinning moves the section with
+                // transforms, so that transition makes it shake and slide when the pin starts/ends.
+                // Keep the other transitions, drop only transform.
+                section.style.transitionProperty = 'background, border, box-shadow';
+
+                var getSwiper = function() {
+                    return swiperEl.swiper || null;
+                };
+
+                var distance = function() {
+                    var swiper = getSwiper();
+                    return swiper ? Math.abs(swiper.maxTranslate() - swiper.minTranslate()) : 0;
+                };
+
+                var build = function() {
+                    if (trigger) {
+                        trigger.kill(true);
+                        trigger = null;
+                    }
+
+                    if (!getSwiper() || distance() < 1) return; // all cards already visible
+
+                    // Desktop only: on phones/tablets people swipe the carousel themselves,
+                    // and hijacking the page scroll there feels stuck.
+                    if (!window.matchMedia('(min-width: 992px)').matches) return;
+
+                    trigger = ScrollTrigger.create({
+                        trigger: section,
+                        start: function() {
+                            return section.offsetHeight < window.innerHeight ? 'center center' : 'top top';
+                        },
+                        end: function() {
+                            return '+=' + distance();
+                        },
+                        pin: true,
+                        invalidateOnRefresh: true,
+                        onUpdate: function(self) {
+                            var swiper = getSwiper();
+                            if (!swiper) return;
+                            swiper.setProgress(self.progress, 0);
+                            swiper.updateActiveIndex();
+                            swiper.updateSlidesClasses();
+                        }
+                    });
+
+                    ScrollTrigger.refresh();
+                };
+
+                build();
+
+                // Turn the pin on/off when crossing the desktop breakpoint (rotation, resize)
+                var desktopQuery = window.matchMedia('(min-width: 992px)');
+                var onBreakpoint = function() {
+                    if (!desktopQuery.matches && trigger) {
+                        trigger.kill(true);
+                        trigger = null;
+                        ScrollTrigger.refresh();
+                    } else if (desktopQuery.matches && !trigger) {
+                        build();
+                    }
+                };
+                if (desktopQuery.addEventListener) {
+                    desktopQuery.addEventListener('change', onBreakpoint);
+                }
+
+                // Rebuild when Swiper changes layout (3 cards on desktop, 1-2 on smaller screens)
+                var swiper = getSwiper();
+                if (swiper) {
+                    swiper.on('breakpoint', function() {
+                        setTimeout(build, 50);
+                    });
+                }
+            });
+        })();
+    </script>
 @endpush

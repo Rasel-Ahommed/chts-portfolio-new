@@ -33,7 +33,7 @@
                         @lang('Your privacy matters to us. This policy explains what information Classical Hunter Tech Solutions collects through this website, why we collect it and how we keep it safe.')
                     </p>
                     <div class="hero-animate text-center mt-30px">
-                        <span class="butn-bord-sm">@lang('Last updated'): December 1, 2026</span>
+                        <span class="butn-bord-sm">@lang('Last updated'): December 2, 2026</span>
                     </div>
                 </div>
             </div>
@@ -99,11 +99,29 @@
 
                     <section id="cookies">
                         <h4>4. Cookies</h4>
+                        <p>Our website uses two kinds of cookies:</p>
+                        <ul>
+                            <li>
+                                <strong>Essential cookies:</strong> a session cookie keeps your visit working correctly, and a security
+                                cookie protects our forms against cross-site request forgery. They expire when your session ends.
+                            </li>
+                            <li>
+                                <strong>Analytics cookies:</strong> Google Analytics (loaded through Google Tag Manager) sets cookies that
+                                help us understand how visitors use our website, such as which pages are visited and how long visits last.
+                                This information is aggregated and is not used to identify you personally.
+                            </li>
+                        </ul>
                         <p>
-                            Our website uses only essential cookies. A session cookie keeps your visit working correctly, and a security
-                            cookie protects our forms against cross-site request forgery. These cookies do not track you across other
-                            websites and expire when your session ends. You can block cookies in your browser settings, but our forms
-                            may not work without them.
+                            Analytics cookies are only set after you click <strong>Accept</strong> on our cookie banner. If you click
+                            <strong>Decline</strong>, Google Analytics is not loaded at all. You can change your choice at any time:
+                        </p>
+                        <p>
+                            <button type="button" class="butn-bord-sm chts-cookie-reset">@lang('Change cookie preferences')</button>
+                        </p>
+                        <p>
+                            You can also block or delete cookies in your browser settings (our forms may not work without the
+                            essential cookies), or opt out of Google Analytics with the
+                            <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics opt-out browser add-on</a>.
                         </p>
                     </section>
 
@@ -113,6 +131,11 @@
                             <li>
                                 <strong>Location lookup:</strong> to estimate a visitor’s approximate location, your IP address is sent to
                                 <a href="https://ip-api.com" target="_blank" rel="noopener noreferrer">ip-api.com</a>, an IP geolocation service.
+                            </li>
+                            <li>
+                                <strong>Website analytics:</strong> we use Google Analytics, provided by Google LLC, to measure website
+                                traffic. Google processes usage data such as pages viewed, approximate location, device and browser type
+                                under its own <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a>.
                             </li>
                             <li>
                                 <strong>Social media and messaging:</strong> our website links to Facebook, Instagram, LinkedIn, X and
@@ -308,6 +331,27 @@
 @endpush
 
 @push('script')
+    <script>
+        (function() {
+            "use strict";
+            // Withdraw/change cookie consent: forget the choice, remove Google Analytics cookies, show the banner again
+            var button = document.querySelector('.chts-cookie-reset');
+            if (!button) return;
+            button.addEventListener('click', function() {
+                var expire = '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+                var host = location.hostname.replace(/^www\./, '');
+                document.cookie.split('; ').forEach(function(pair) {
+                    var name = pair.split('=')[0];
+                    if (name === 'chts_cookie_consent' || name === 'chts_cookie_accepted' || /^_ga|^_gid|^_gat/.test(name)) {
+                        document.cookie = name + expire;
+                        document.cookie = name + expire + '; domain=' + host;
+                        document.cookie = name + expire + '; domain=.' + host;
+                    }
+                });
+                location.reload();
+            });
+        })();
+    </script>
     <script>
         (function() {
             "use strict";

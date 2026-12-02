@@ -9,10 +9,20 @@ class VisitorRecorder
 {
     public static function record(): void
     {
+        if (!gs('visitor_record')) {
+            return;
+        }
+
+        // Record after the response has been sent, so the location/ISP lookups
+        // (external HTTP calls for new visitors) never delay the page.
+        app()->terminating(function () {
+            static::store();
+        });
+    }
+
+    protected static function store(): void
+    {
         try {
-            if (!gs('visitor_record')) {
-                return;
-            }
 
             $ip = getRealIP();
 

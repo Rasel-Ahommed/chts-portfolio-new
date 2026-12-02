@@ -17,6 +17,11 @@ class BlockBlacklistedIsp
             return $next($request);
         }
 
+        // Nothing blocked: skip the external ISP lookup so visitors don't wait for it
+        if (empty($this->blockedIsps())) {
+            return $next($request);
+        }
+
         $network = ClientInfo::ispInfo();
 
         if (! empty($network) && $this->isBlocked($network)) {
@@ -26,13 +31,18 @@ class BlockBlacklistedIsp
         return $next($request);
     }
 
-    protected function isBlocked(array $network): bool
+    protected function blockedIsps(): array
     {
-        $blockedIsps = Cache::remember('blocked_isp_names', now()->addMinutes(10), function () {
+        return Cache::remember('blocked_isp_names', now()->addMinutes(10), function () {
             return IspBlacklist::pluck('isp_name')->map(function ($name) {
                 return mb_strtolower(trim($name));
             })->filter()->values()->all();
         });
+    }
+
+    protected function isBlocked(array $network): bool
+    {
+        $blockedIsps = $this->blockedIsps();
 
         if (empty($blockedIsps)) {
             return false;
